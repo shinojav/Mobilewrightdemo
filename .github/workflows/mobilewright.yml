@@ -10,7 +10,7 @@ on:
 
 jobs:
   android-tests:
-    runs-on: macos-latest
+    runs-on: [self-hosted, Windows, X64]
 
     steps:
       - name: Checkout repository
