@@ -1,0 +1,11 @@
+{
+  "devDependencies": {
+    "@mobilewright/test": "^1.0.1",
+    "@types/node": "latest",
+    "mobilewright": "^1.0.1",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "test": "mobilewright test"
+  }
+}
