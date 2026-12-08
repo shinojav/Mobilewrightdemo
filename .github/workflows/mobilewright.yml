@@ -10,7 +10,7 @@ on:
 
 jobs:
   android-tests:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
@@ -25,8 +25,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run Mobilewright tests
-        run: npx mobilewright test
+      - name: Run Mobilewright tests on Android Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          script: npx mobilewright test --reporter html
 
       - name: Upload HTML report
         uses: actions/upload-artifact@v4
@@ -36,3 +40,4 @@ jobs:
           path: mobilewright-report/
           if-no-files-found: ignore
           retention-days: 30
+
