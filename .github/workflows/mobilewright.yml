@@ -28,9 +28,11 @@ jobs:
       - name: Run Mobilewright tests on Android Emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
-          target: google_apis
-          script: npx mobilewright test --reporter html
+            api-level: 35
+            target: google_apis
+            arch: x86_64
+            profile: pixel_7
+            script: npx mobilewright test --reporter html
 
       - name: Upload HTML report
         uses: actions/upload-artifact@v4
